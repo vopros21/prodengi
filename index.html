@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Почему, даже когда деньги есть, вы всё равно живёте так, будто их вот-вот отнимут?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0B08;
+    --bg-2:#16110B;
+    --ink:#ECE4D5;
+    --muted:#A08F76;
+    --gold:#C9A24B;
+    --gold-2:#E6C871;
+    --gold-deep:#A9822F;
+    --line:rgba(201,162,75,.22);
+    --serif-display:'Playfair Display',Georgia,serif;
+    --serif-body:'Lora',Georgia,serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif-body);
+    font-size:clamp(18px,1.02rem + .35vw,20px);
+    line-height:1.75;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .paper{
+    max-width:860px;
+    margin:0 auto;
+    padding:clamp(48px,7vw,96px) clamp(22px,5vw,56px) 120px;
+    animation:rise .8s ease both;
+  }
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.paper{animation:none;}}
+
+  p{margin:0 0 1.35em;}
+
+  /* ---------- Hero ---------- */
+  .hero{margin-bottom:48px;text-align:center;}
+  .hero h1{
+    font-family:var(--serif-display);
+    font-weight:700;
+    color:var(--gold-2);
+    font-size:clamp(30px,4.6vw,46px);
+    line-height:1.2;
+    letter-spacing:.2px;
+    margin:0 auto;
+    max-width:24ch;
+  }
+  .hero .divider{
+    width:64px;height:1px;margin:34px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ---------- Intro voices ---------- */
+  .wish{
+    margin:0 0 1.35em;
+    padding-left:24px;
+    border-left:1px solid var(--line);
+    font-style:italic;
+    color:#DCCFB6;
+  }
+  .wish span{display:block;}
+
+  .anchor-note{
+    margin:36px 0 0;
+    padding:18px 24px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    font-style:italic;
+    color:var(--gold-2);
+    font-size:.96em;
+    text-align:center;
+  }
+
+  /* ---------- Rules & sections ---------- */
+  .rule{border:0;height:1px;background:var(--line);margin:56px 0;}
+
+  h2{
+    font-family:var(--serif-display);
+    font-weight:600;
+    color:var(--gold);
+    font-size:clamp(24px,3.1vw,32px);
+    line-height:1.25;
+    margin:8px 0 26px;
+  }
+
+  .nots{list-style:none;margin:0 0 1.35em;padding:0;}
+  .nots li{position:relative;padding-left:26px;margin-bottom:.5em;}
+  .nots li::before{content:"—";position:absolute;left:0;color:var(--gold);}
+
+  /* ---------- Placeholders ---------- */
+  .placeholder{
+    margin:34px 0;
+    padding:26px 24px;
+    border:1px dashed rgba(201,162,75,.5);
+    border-radius:6px;
+    background:rgba(201,162,75,.04);
+    color:var(--muted);
+    font-style:italic;
+    font-size:.95em;
+    text-align:center;
+  }
+  .placeholder b{color:var(--gold-2);font-style:normal;}
+  .placeholder.portrait{max-width:340px;margin-left:auto;margin-right:auto;padding:52px 24px;}
+
+  /* ---------- Laws ---------- */
+  .laws h2{text-align:center;margin-bottom:8px;}
+  .law{margin-top:58px;padding-top:12px;}
+  .law-num{
+    display:block;
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:clamp(48px,8vw,78px);
+    line-height:.9;
+    color:transparent;
+    -webkit-text-stroke:1px var(--gold-deep);
+    text-stroke:1px var(--gold-deep);
+    margin-bottom:8px;
+  }
+  .law h3{
+    font-family:var(--serif-display);
+    font-weight:600;
+    color:var(--gold-2);
+    font-size:clamp(22px,2.7vw,28px);
+    line-height:1.3;
+    margin:0 0 18px;
+  }
+  .law-statement{
+    margin:26px 0 0;
+    padding:20px 24px;
+    background:rgba(201,162,75,.07);
+    border-left:3px solid var(--gold);
+    border-radius:0 4px 4px 0;
+    font-weight:600;
+    color:var(--gold-2);
+  }
+  .law-statement p{margin:0;}
+
+  .voice{
+    margin:0 0 1.35em;
+    padding-left:24px;
+    border-left:2px solid var(--line);
+    font-style:italic;
+    color:#DCCFB6;
+  }
+
+  /* ---------- Pull quote ---------- */
+  .pull{
+    margin:30px 0;
+    padding:26px 28px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-style:italic;
+    color:#E4D8BF;
+    font-size:1.04em;
+  }
+  .pull p{margin:0;}
+
+  /* ---------- CTA ---------- */
+  .cta-wrap{margin:32px 0 0;text-align:center;}
+  .cta{
+    display:inline-block;
+    font-family:var(--serif-body);
+    font-weight:600;
+    text-decoration:none;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:.86em;
+    color:#171006;
+    background:linear-gradient(180deg,#E6C871,#C29A3F);
+    padding:16px 36px;
+    border-radius:3px;
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+    box-shadow:0 6px 22px rgba(201,162,75,.16);
+  }
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 10px 30px rgba(201,162,75,.26);}
+  .cta:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;}
+
+  /* ---------- Gift ---------- */
+  .gift{
+    margin:44px 0 0;
+    padding:38px clamp(24px,4vw,44px);
+    background:
+      radial-gradient(120% 140% at 50% 0%,rgba(201,162,75,.10),transparent 60%),
+      var(--bg-2);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    text-align:center;
+  }
+  .gift .mark{font-size:32px;line-height:1;display:block;margin-bottom:12px;}
+  .gift h2{color:var(--gold-2);text-align:center;margin:0 0 16px;}
+  .gift p{color:var(--ink);margin:0 0 24px;}
+
+  .end-divider{
+    width:100%;max-width:220px;height:1px;margin:52px auto;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);
+  }
+
+  strong{color:#F3E9D2;font-weight:600;}
+  em{color:#DCCFB6;}
+  ::selection{background:rgba(201,162,75,.28);color:#fff;}
+</style>
+</head>
+<body>
+<article class="paper">
+
+  <header class="hero">
+    <h1>Почему, даже когда деньги есть, вы всё равно живёте так, будто их вот-вот отнимут?</h1>
+    <div class="divider"></div>
+  </header>
+
+  <p>Вы можете позволить себе то, о чём раньше только мечтали: хороший отдых, красивые вещи, путешествия, спокойную жизнь. Денег становится больше, а вместе с ними почему-то растёт тревога.</p>
+
+  <div class="wish">
+    <span>«А вдруг это ненадолго?»</span>
+    <span>«А вдруг клиентов станет меньше?»</span>
+    <span>«А вдруг я больше не смогу столько зарабатывать?»</span>
+  </div>
+
+  <p>И вместо того чтобы наконец выдохнуть и радоваться тому, что вы создали, держите в голове одно: а что будет, если деньги закончатся?</p>
+
+  <p>И это при том, что вы не сидите сложа руки.</p>
+
+  <p class="anchor-note">Дочитайте эту статью до конца — там вас ждёт подарок: я лично посмотрю, что у вас сейчас блокирует деньги.</p>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Сначала — про то, чем деньги НЕ являются</h2>
+
+    <p>Вы можете знать всё:</p>
+
+    <ul class="nots">
+      <li>пройти десять курсов,</li>
+      <li>начитаться умных книг и ничего не делать,</li>
+      <li>визуализировать, стоять на гвоздях, знать, в каком доме ваше солнце и денежные энергии.</li>
+    </ul>
+
+    <p>Но пока не меняется внутреннее состояние и то, как вы реагируете на мир, — всё это работает недолго или не работает вообще.</p>
+
+    <p>Потому что деньги — не про количество пройденного.</p>
+
+    <p>И не про то, как глубоко вы себя проработали. Можно годами ходить в терапию, принять маму и папу, закрыть все гештальты — и остаться там же.</p>
+
+    <p>И не про то, какая вы хорошая. Можно быть тёплой, честной, полезной, чтобы всем рядом было хорошо, — и снова услышать от себя: «хорошая девочка, и опять без денег».</p>
+
+    <p>И не про то, как много вы вкалываете. Иначе богаче всех были бы те, кто работает по двенадцать часов.</p>
+
+    <p>И даже не про вашу ценность. Можно делать по-настоящему важное для людей — и не уметь назвать за это цену.</p>
+
+    <p>Тогда честный вопрос: почему один человек перепробовал всё — а денег так и нет, а другой особо ничего «не прорабатывал» — и у него они есть и держатся?</p>
+
+    <p>Потому что к деньгам всё это прямого отношения не имеет. У них другие законы.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Я знаю это не по книгам</h2>
+
+    <p>Подробнее расскажу в своём видео.</p>
+
+    <div class="placeholder">🎥 <b>Видео Оксаны.</b> Вставьте embed-код ролика или ссылку.</div>
+
+    <p>То, что я поняла на этом пути и за годы работы, сложилось в несколько простых законов. Вот они.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section class="laws">
+    <h2>Законы денег</h2>
+
+    <div class="law">
+      <span class="law-num">01</span>
+      <h3>Деньги — это не безопасность</h3>
+      <p>В детстве нас одобряли за хорошее поведение. Была хорошей — получила похвалу, игрушку, тепло. И мозг записал связку:</p>
+      <p><strong>«Я хорошая → мне дают → я в безопасности».</strong></p>
+      <p>Тогда наша безопасность зависела не от нас, а от настроения взрослых. Когда мы выросли, произошёл тихий перенос — место значимого взрослого заняли деньги.</p>
+      <p>Теперь, когда денег нет, вы чувствуете не просто нехватку. Вы получаете сигнал: «Ты не заслуживаешь. Ты плохая. Мир тебя отвергает». Отсюда тревога. Мозг умеет тревожиться только об одном — о безопасности.</p>
+      <p>Но деньги — не разрешение на жизнь. Есть они у вас или нет: если вы живы, вам можно жить. Источник вашей безопасности не на карте, он внутри.</p>
+      <div class="law-statement"><p>Деньги — это ресурс для реализации ваших целей, отражающий вашу внутреннюю свободу и выбор. Они не решают, можно вам жить или нет.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">02</span>
+      <h3>У денег нет сознания</h3>
+      <p>После этого переноса мы ведём себя с деньгами как с живым существом, у которого есть настроение. Пытаемся им понравиться. А когда не выходит — обижаемся, как когда-то на взрослых, которых не смогли уговорить. Мы будто договариваемся с деньгами. А они не умеют договариваться.</p>
+      <div class="law-statement"><p>У денег нет эмоций и нет морали. Им всё равно, хорошая вы или плохая, стараетесь вы или нет.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">03</span>
+      <h3>Деньги приходят от людей</h3>
+      <p>Деньги не парят в воздухе и не выбирают, к кому прийти. Их платят конкретные люди. И именно люди решают — отдать деньги вам или другому.</p>
+      <p>Значит, ваши отношения с деньгами — это всегда ваши отношения с людьми. И с собой среди людей.</p>
+      <div class="law-statement"><p>Ваш доход зависит от качества вашей связи с людьми, а не от количества стараний.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">04</span>
+      <h3>Люди платят не за то, какая вы</h3>
+      <p>Чтобы нам заплатили, мы стараемся показаться хорошей. Крутым мастером, классным экспертом. Показываем кейсы, дипломы, регалии. Стараемся сразу сделать человеку приятно.</p>
+      <p>Но за то, что вы понравились, не платят. Максимум — поставят лайк. Платят за то, что <strong>хотят получить.</strong></p>
+      <p>Поэтому «хорошая девочка» так часто остаётся без денег: она вкладывается в то, чтобы быть хорошей, а не в то, чтобы дать человеку то, за чем он пришёл. И поэтому так тяжело назвать свою цену — назвать цену значит перестать быть удобной и заявить, чего вы стоите. А это страшно.</p>
+      <div class="law-statement"><p>Люди платят не за то, какая вы. Они платят за то, что хотят получить.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">05</span>
+      <h3>Деньги отражают ваше состояние, а не меняют его</h3>
+      <p>Если вы привыкли всё добывать через борьбу и доказывать — деньги придут через борьбу. За них придётся воевать. А воинов без поражений не бывает: вы будете то побеждать, то проигрывать. Отсюда качели и тревога «а вдруг в следующий раз не вывезу».</p>
+      <p>Придёт больше — и, если внутри борьба, вы больше сольёте или крепче вцепитесь. Деньги не поменяют состояние. Они его усилят.</p>
+      <div class="law-statement"><p>Деньги не меняют вас. Они поддерживают то состояние, в котором вы уже живёте.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">06</span>
+      <h3>Долженствование прорастает в обе стороны</h3>
+      <p>Если внутри вы носите «мне должны» — должен клиент, должен рынок, должна была мать — и обижаетесь, когда не получаете, зеркало срабатывает симметрично. Вы сами оказываетесь в долгах. Долги часто не про финансы, а про убеждение «мне должны», вывернутое наизнанку.</p>
+      <div class="law-statement"><p>Считаешь, что тебе должны, — сама будешь должна. Это зерно, которое прорастает в обе стороны.</p></div>
+    </div>
+
+    <div class="law">
+      <span class="law-num">07</span>
+      <h3>Вы боитесь не отсутствия денег, а их присутствия</h3>
+      <p>Чаще мы боимся не того, что денег не будет. Мы боимся, что они будут.</p>
+      <p>Там, где денег мало, привычно и тихо. Не надо брать ответственность. Не надо выходить из тени. Не надо сталкиваться с чужими взглядами и оценками. А как только денег становится больше — вас становится видно. И поднимается то, в чём страшно признаться даже себе:</p>
+      <div class="voice">«Как только у меня появятся большие деньги — меня станет слишком видно. От меня начнут чего-то ждать. А вдруг увидят, что я не так сильна, как кажусь».</div>
+      <p>Иногда за этим стоит ещё глубже: «когда деньги мои — мне за них отвечать. Проще, чтобы они были у кого-то другого. Так безопаснее».</p>
+      <p>Это не слабость, а старая защита. Но именно она держит ваш потолок.</p>
+      <div class="law-statement"><p>Часто мы боимся не безденежья, а того, что придётся стать видимой и взять ответственность за свою силу.</p></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Что с этим делать</h2>
+    <p>Причина, как видите, в другом. В тех программах, по которым вы общаетесь с людьми, с миром и с собой. В том, как вы видите себя среди других и что думаете о себе. Мозг держит вас в привычной модели: даже когда денег приходит больше, он тянет обратно в знакомое.</p>
+    <p>А делать нужно вот что.</p>
+    <p>Переустановить денежную прошивку. Заменить старые сценарии, которым десятки лет, на новые — где вы не жертва, а автор своей финансовой реальности. Это не годы терапии: не нужно принимать маму, часами медитировать и искать предназначение. С вами всё в порядке. Нужно переписать несколько базовых сценариев, по которым работает ваша психика.</p>
+    <p>Одна из участниц сказала так:</p>
+    <div class="pull"><p>«Раньше я шла в любое обучение с напряжением и завышенными ожиданиями. А в этот раз — легко, играючи. И впервые начало меняться».</p></div>
+    <p>Меняется само состояние, из которого вы идёте к деньгам.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Как я с этим работаю</h2>
+
+    <div class="placeholder portrait">📷 <b>Фото Оксаны.</b> Вставьте портрет.</div>
+
+    <p>Я не работаю на уровне советов — советы вы и так знаете. Знать и делать — разные вещи, вы сами это чувствуете по своему «знаю, но не делаю».</p>
+    <p>Я работаю с тем, что стоит глубже логики: со старыми сценариями и застрявшими чувствами, которые держат вас в привычном круге. Когда мы их распутываем, человек не заставляет себя стараться сильнее — у него уходит внутреннее сопротивление, и энергия впервые идёт в рост, а не в борьбу.</p>
+    <p>Ко мне часто приходят со словами «я уже у всех была», «столько денег на это потратила», «не понимаю, почему не решается». И раз за разом оказывается: дело не в том, что человек мало знал или мало старался. А в том, что он жил по программам, которые ему вообще не принадлежат.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>С чего начать</h2>
+    <p>Чтобы не оставлять вас с одними инсайтами, я собрала первые шаги в короткий практикум — <strong>«Новые законы денег»</strong>.</p>
+    <p>Это не марафон и не жёсткое погружение в травмы.</p>
+    <p>Короткие уроки, примерно по 10–20 минут в день. Только по делу, самая выжимка — без воды и долгого копания в прошлом.</p>
+    <p>Задача — снять внутренние стопы, из-за которых деньги приходят через напряжение, и запустить более спокойное, устойчивое отношение с ними.</p>
+    <p>Это тот минимум, с которого реально сдвинуться, — и заодно способ проверить, как вам откликается мой подход, прежде чем идти глубже.</p>
+    <div class="cta-wrap">
+      <a class="cta" href="#ССЫЛКА-НА-САЙТ-С-КУРСОМ">Получить «Новые законы денег»</a>
+    </div>
+  </section>
+
+  <div class="gift">
+    <span class="mark">🎁</span>
+    <h2>А теперь обещанный подарок</h2>
+    <p>Если вы узнали в этих законах себя, но пока не готовы к практикуму — не оставляйте это в подвешенном состоянии.<br><br>
+    Напишите мне в личные сообщения дату своего рождения, и я лично посмотрю, какие ваши опоры сейчас в минусе и что именно поможет вам расти в деньгах. Бесплатно.</p>
+    <div class="cta-wrap">
+      <a class="cta" href="https://t.me/sunnyoksana?utm_source=chatgpt.com">Забрать подарок</a>
+    </div>
+  </div>
+
+  <div class="end-divider"></div>
+
+</article>
+</body>
+</html>
